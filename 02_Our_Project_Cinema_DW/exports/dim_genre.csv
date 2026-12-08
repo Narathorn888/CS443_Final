@@ -1,0 +1,22 @@
+genre_sk,genre_name,genre_group
+-1,Unknown,Unknown
+1,Action,Action & Adventure
+2,Adventure,Action & Adventure
+3,Animation,Comedy & Family
+4,Comedy,Comedy & Family
+5,Crime,Suspense & Horror
+6,Documentary,Other / Documentary
+7,Drama,Drama & Romance
+8,Family,Comedy & Family
+9,Fantasy,Action & Adventure
+10,Film-Noir,Other / Documentary
+11,History,Drama & Romance
+12,Horror,Suspense & Horror
+13,Music,Other / Documentary
+14,Mystery,Suspense & Horror
+15,Romance,Drama & Romance
+16,Sci-Fi,Action & Adventure
+17,TV Movie,Other / Documentary
+18,Thriller,Suspense & Horror
+19,War,Drama & Romance
+20,Western,Other / Documentary

@@ -1,0 +1,61 @@
+award_sk,oscar_status,primary_category
+-1,Unknown,Unknown
+1,Not Nominated,None
+2,Oscar Nominee,Best Actor
+3,Oscar Nominee,Best Actress
+4,Oscar Nominee,Best Adapted Screenplay
+5,Oscar Nominee,Best Animated Feature
+6,Oscar Nominee,Best Animated Short
+7,Oscar Nominee,Best Cinematography (Black and White)
+8,Oscar Nominee,Best Cinematography (Color)
+9,Oscar Nominee,Best Costume Design (Black and White)
+10,Oscar Nominee,Best Costume Design (Color)
+11,Oscar Nominee,Best Dance Direction
+12,Oscar Nominee,Best Director
+13,Oscar Nominee,Best Documentary Feature
+14,Oscar Nominee,Best Documentary Short
+15,Oscar Nominee,Best Film Editing
+16,Oscar Nominee,Best International Feature Film
+17,Oscar Nominee,Best Makeup and Hairstyling
+18,Oscar Nominee,Best Original Musical/Secondary Score Category
+19,Oscar Nominee,Best Original Screenplay
+20,Oscar Nominee,Best Original Song
+21,Oscar Nominee,Best Original Story
+22,Oscar Nominee,Best Picture
+23,Oscar Nominee,Best Production Design (Black and White)
+24,Oscar Nominee,Best Production Design (Color)
+25,Oscar Nominee,Best Score
+26,Oscar Nominee,Best Sound Editing
+27,Oscar Nominee,Best Sound Mixing
+28,Oscar Nominee,Best Supporting Actor
+29,Oscar Nominee,Best Supporting Actress
+30,Oscar Nominee,Best Visual/Special Effects
+31,Oscar Winner,Best Actor
+32,Oscar Winner,Best Actress
+33,Oscar Winner,Best Adapted Screenplay
+34,Oscar Winner,Best Animated Feature
+35,Oscar Winner,Best Animated Short
+36,Oscar Winner,Best Cinematography (Color)
+37,Oscar Winner,Best Costume Design (Color)
+38,Oscar Winner,Best Dance Direction
+39,Oscar Winner,Best Director
+40,Oscar Winner,Best Documentary Feature
+41,Oscar Winner,Best Documentary Short
+42,Oscar Winner,Best Film Editing
+43,Oscar Winner,Best International Feature Film
+44,Oscar Winner,Best Live Action Short (Comedy or One Reel or Regular)
+45,Oscar Winner,Best Makeup and Hairstyling
+46,Oscar Winner,Best Original Musical/Secondary Score Category
+47,Oscar Winner,Best Original Screenplay
+48,Oscar Winner,Best Original Song
+49,Oscar Winner,Best Original Story
+50,Oscar Winner,Best Picture
+51,Oscar Winner,Best Production Design (Black and White)
+52,Oscar Winner,Best Production Design (Color)
+53,Oscar Winner,Best Score
+54,Oscar Winner,Best Sound Editing
+55,Oscar Winner,Best Sound Mixing
+56,Oscar Winner,Best Supporting Actor
+57,Oscar Winner,Best Supporting Actress
+58,Oscar Winner,Best Visual/Special Effects
+59,Oscar Winner,Unique and Artistic Production

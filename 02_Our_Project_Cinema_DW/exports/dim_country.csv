@@ -1,0 +1,53 @@
+country_sk,country_code,country_name,region
+-1,XX,Unknown,Unknown
+1,AF,Afghanistan,Other Regions
+2,AR,Argentina,Other Regions
+3,AW,Aruba,Other Regions
+4,AU,Australia,Asia-Pacific
+5,AT,Austria,Other Regions
+6,BS,Bahamas,Other Regions
+7,BE,Belgium,Other Regions
+8,BA,Bosnia and Herzegovina,Other Regions
+9,BR,Brazil,Other Regions
+10,BG,Bulgaria,Other Regions
+11,CA,Canada,North America
+12,CN,China,Asia-Pacific
+13,CZ,Czech Republic,Other Regions
+14,DK,Denmark,Other Regions
+15,EC,Ecuador,Other Regions
+16,FJ,Fiji,Other Regions
+17,FI,Finland,Other Regions
+18,FR,France,Europe
+19,DE,Germany,Europe
+20,GR,Greece,Other Regions
+21,HK,Hong Kong,Asia-Pacific
+22,HU,Hungary,Other Regions
+23,IS,Iceland,Other Regions
+24,IN,India,Asia-Pacific
+25,ID,Indonesia,Other Regions
+26,IR,Iran,Other Regions
+27,IE,Ireland,Other Regions
+28,IL,Israel,Other Regions
+29,IT,Italy,Europe
+30,JM,Jamaica,Other Regions
+31,JP,Japan,Asia-Pacific
+32,LU,Luxembourg,Other Regions
+33,MY,Malaysia,Other Regions
+34,MT,Malta,Other Regions
+35,MX,Mexico,North America
+36,NL,Netherlands,Other Regions
+37,NZ,New Zealand,Asia-Pacific
+38,NO,Norway,Other Regions
+39,PE,Peru,Other Regions
+40,PH,Philippines,Other Regions
+41,RO,Romania,Other Regions
+42,RU,Russia,Other Regions
+43,ZA,South Africa,Other Regions
+44,KR,South Korea,Asia-Pacific
+45,ES,Spain,Europe
+46,SE,Sweden,Other Regions
+47,CH,Switzerland,Other Regions
+48,TH,Thailand,Other Regions
+49,AE,United Arab Emirates,Other Regions
+50,GB,United Kingdom,Europe
+51,US,United States of America,North America

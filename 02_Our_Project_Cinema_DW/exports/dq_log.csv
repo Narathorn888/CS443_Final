@@ -1,0 +1,9 @@
+rule_id,dq_dimension,target_table,affected_rows,action_taken,rule_description
+DQ-01,Completeness,stg_links,8,Map tmdb_id = -1 (Unknown),ตรวจสอบ tmdbId ที่เป็นค่าว่างใน links.csv
+DQ-02,Uniqueness,stg_links,1,Quarantine duplicate tmdbId & remap duplicate row to tmdb_id=-1 (keep canonical movieId),ตรวจสอบ tmdbId ซ้ำใน links.csv และกักกันแถวซ้ำพร้อมกำหนด tmdb_id=-1 เพื่อไม่ให้ชนกันตอน enrich
+DQ-03,Validity,stg_tmdb_movies,1592,"Convert <$1,000 to NULL for budget/revenue","แปลง budget และ revenue ที่เป็น 0 หรือต่ำกว่า $1,000 (placeholder) เป็น NULL เพื่อไม่ให้ ROI คลาดเคลื่อน"
+DQ-04,Validity,stg_tmdb_movies,37,Convert <=0 to NULL & label runtime_bucket='Unknown',ตรวจสอบความยาวภาพยนตร์ (runtime) ที่เป็น 0 หรือ NULL
+DQ-05,Completeness,stg_tmdb_movies,181,Assign 'Unknown' fallback for missing genre/country/date,"ตรวจสอบฟิลด์ release_date, genres และ production_countries ที่ว่าง"
+DQ-06,Consistency,stg_oscars,17,Quarantine unlinked records & standardize year format,กักกันรายการออสการ์ที่ไม่มี movies[] และแปลงปีเช่น '1927/28' เป็นปี ค.ศ. มาตรฐาน
+DQ-07,Validity,stg_ratings,0,"Verified all ratings in [0.5, 5.0] and valid timestamp",ตรวจสอบช่วงคะแนนเรตติ้ง (0.5-5.0) และ timestamp
+DQ-08,Consistency,stg_tags,1104,Trim whitespace & lowercase tag text,ปรับมาตรฐานข้อความแท็กใน tags.csv ให้เป็นตัวพิมพ์เล็กและตัดช่องว่างหัว-ท้ายเพื่อไม่ให้แท็กเดียวกันแยกกลุ่ม
