@@ -811,7 +811,7 @@
     </main>
 
     <footer class="footer">
-      CS443 Data Warehousing · Cinema &amp; Movie Streaming Analytics ·
+      CS443 Data Warehousing · Cinema &amp; Movie Streaming Analytics · Interactive Liquid Glass Dashboard (Plotly.js)
     </footer>
   </div>
 
@@ -858,30 +858,40 @@
       const barBorder = isDark ? "rgba(255, 255, 255, 0.24)" : "rgba(255, 255, 255, 0.90)";
       const markerCenter = isDark ? "#171c34" : "#ffffff";
       const outsideLabel = isDark ? "#e2e8f0" : "#334155";
-      const layoutBase = {
-        paper_bgcolor: "rgba(0,0,0,0)",
-        plot_bgcolor: "rgba(0,0,0,0)",
-        font: { family: FONT_FAMILY, color: textColor, size: 12 },
-        margin: { t: 18, r: 28, b: 46, l: 54 },
-        height: 325,
-        hoverlabel: {
-          bgcolor: isDark ? "rgba(22, 27, 50, 0.95)" : "rgba(255, 255, 255, 0.94)",
-          bordercolor: isDark ? "rgba(167, 139, 250, 0.55)" : "rgba(165, 180, 252, 0.7)",
-          font: { family: FONT_FAMILY, color: isDark ? "#f1f5f9" : "#2d3448", size: 12 }
-        },
-        legend: {
-          orientation: "h",
-          yanchor: "bottom",
-          y: 1.02,
-          xanchor: "right",
-          x: 1,
-          bgcolor: "rgba(255,255,255,0)",
-          font: { color: tickColor }
-        },
-        xaxis: { gridcolor: "rgba(0,0,0,0)", zeroline: false, tickfont: { color: tickColor } },
-        yaxis: { gridcolor: gridColor, zeroline: false, tickfont: { color: tickColor } }
-      };
-      return { isDark, gridColor, textColor, tickColor, barBorder, markerCenter, outsideLabel, layoutBase };
+      function makeLayout(overrides = {}) {
+        const base = {
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          font: { family: FONT_FAMILY, color: textColor, size: 12 },
+          margin: { t: 18, r: 28, b: 46, l: 54 },
+          height: 325,
+          hoverlabel: {
+            bgcolor: isDark ? "rgba(22, 27, 50, 0.95)" : "rgba(255, 255, 255, 0.94)",
+            bordercolor: isDark ? "rgba(167, 139, 250, 0.55)" : "rgba(165, 180, 252, 0.7)",
+            font: { family: FONT_FAMILY, color: isDark ? "#f1f5f9" : "#2d3448", size: 12 }
+          },
+          legend: {
+            orientation: "h",
+            yanchor: "bottom",
+            y: 1.02,
+            xanchor: "right",
+            x: 1,
+            bgcolor: "rgba(255,255,255,0)",
+            font: { color: tickColor }
+          },
+          xaxis: { type: "category", gridcolor: "rgba(0,0,0,0)", zeroline: false, tickfont: { color: tickColor } },
+          yaxis: { gridcolor: gridColor, zeroline: false, tickfont: { color: tickColor } }
+        };
+        return {
+          ...base,
+          ...overrides,
+          xaxis: { ...base.xaxis, ...(overrides.xaxis || {}) },
+          yaxis: { ...base.yaxis, ...(overrides.yaxis || {}) },
+          margin: { ...base.margin, ...(overrides.margin || {}) },
+          legend: { ...base.legend, ...(overrides.legend || {}) }
+        };
+      }
+      return { isDark, gridColor, textColor, tickColor, barBorder, markerCenter, outsideLabel, makeLayout };
     }
 
     function filterRows(rows) {
@@ -905,7 +915,7 @@
 
     function render() {
       const T = getThemeTokens();
-      const layoutBase = T.layoutBase;
+      const makeLayout = T.makeLayout;
       const GRID_COLOR = T.gridColor;
       const yRows = filterRows(DATA.agg_year);
       const dRows = filterRows(DATA.agg_day);
@@ -944,13 +954,12 @@
           line: { color: "#f48fb1", width: 3.2, shape: "spline" },
           marker: { color: T.markerCenter, size: 7, line: { color: "#f48fb1", width: 2.4 } }
         }
-      ], {
-        ...layoutBase,
+      ], makeLayout({
         height: 310,
         margin: { t: 28, r: 58, b: 40, l: 58 },
-        yaxis: { title: "Ratings", gridcolor: GRID_COLOR, zeroline: false },
-        yaxis2: { title: "Avg Rating", overlaying: "y", side: "right", range: [2.5, 4.5], gridcolor: "rgba(0,0,0,0)", zeroline: false }
-      }, plotConfig);
+        yaxis: { title: "Ratings" },
+        yaxis2: { title: "Avg Rating", overlaying: "y", side: "right", range: [2.5, 4.5], gridcolor: "rgba(0,0,0,0)", zeroline: false, tickfont: { color: T.tickColor } }
+      }), plotConfig);
 
       // Chart 2: Weekday vs Weekend (Q1)
       const dm = groupSum(dRows, "day_type");
@@ -969,7 +978,7 @@
           textposition: "auto",
           textfont: { color: "#2d3448", size: 12, weight: 700 }
         }
-      ], { ...layoutBase, showlegend: false }, plotConfig);
+      ], makeLayout({ showlegend: false }), plotConfig);
 
       // Chart 3: Top 10 Genres by Volume (Q2)
       const gm = groupSum(yRows, "genre_name");
@@ -990,7 +999,7 @@
           textposition: "outside",
           textfont: { color: T.outsideLabel, size: 11 }
         }
-      ], { ...layoutBase, showlegend: false, margin: { t: 26, r: 18, b: 64, l: 54 } }, plotConfig);
+      ], makeLayout({ showlegend: false, margin: { t: 26, r: 18, b: 64, l: 54 } }), plotConfig);
 
       // Chart 4: Budget Tier vs Avg Rating & ROI (Q3)
       const bm = groupSum(bRows, "budget_tier");
@@ -1014,12 +1023,11 @@
           line: { color: "#2dd4bf", width: 3, shape: "spline" },
           marker: { color: T.markerCenter, size: 8, line: { color: "#14b8a6", width: 2.5 } }
         }
-      ], {
-        ...layoutBase,
+      ], makeLayout({
         margin: { t: 30, r: 58, b: 56, l: 50 },
-        yaxis: { title: "Avg Rating", range: [3.0, 4.2], gridcolor: GRID_COLOR, zeroline: false },
-        yaxis2: { title: "ROI %", overlaying: "y", side: "right", gridcolor: "rgba(0,0,0,0)", zeroline: false }
-      }, plotConfig);
+        yaxis: { title: "Avg Rating", range: [3.0, 4.2] },
+        yaxis2: { title: "ROI %", overlaying: "y", side: "right", gridcolor: "rgba(0,0,0,0)", zeroline: false, tickfont: { color: T.tickColor } }
+      }), plotConfig);
 
       // Chart 5: Oscar Status Comparison (Q4)
       const om = groupSum(yRows, "oscar_status");
@@ -1044,7 +1052,7 @@
           textposition: "outside",
           textfont: { color: T.outsideLabel, size: 12 }
         }
-      ], { ...layoutBase, showlegend: false, yaxis: { title: "Avg Rating", range: [3.0, 4.25], gridcolor: GRID_COLOR, zeroline: false } }, plotConfig);
+      ], makeLayout({ showlegend: false, yaxis: { title: "Avg Rating", range: [3.0, 4.25] } }), plotConfig);
 
       // Chart 6: Top 8 Production Countries (Q5)
       const cm = groupSum(cRows, "country_name");
@@ -1064,13 +1072,12 @@
           textposition: "auto",
           textfont: { color: "#2d3448", size: 11 }
         }
-      ], {
-        ...layoutBase,
+      ], makeLayout({
         showlegend: false,
         margin: { t: 18, r: 24, b: 44, l: 158 },
-        xaxis: { title: "Avg Rating", range: [3.0, 4.3], gridcolor: GRID_COLOR, zeroline: false },
-        yaxis: { gridcolor: "rgba(0,0,0,0)", zeroline: false }
-      }, plotConfig);
+        xaxis: { type: "linear", title: "Avg Rating", range: [3.0, 4.3], gridcolor: GRID_COLOR },
+        yaxis: { type: "category", gridcolor: "rgba(0,0,0,0)" }
+      }), plotConfig);
 
       // Chart 7: Runtime Bucket vs Avg Rating & Volume (Q5)
       const rm = groupSum(rRows, "runtime_bucket");
@@ -1094,12 +1101,11 @@
           line: { color: "#f59e0b", width: 3, shape: "spline" },
           marker: { color: T.markerCenter, size: 8, line: { color: "#f59e0b", width: 2.5 } }
         }
-      ], {
-        ...layoutBase,
+      ], makeLayout({
         margin: { t: 30, r: 58, b: 52, l: 54 },
-        yaxis: { title: "Ratings", gridcolor: GRID_COLOR, zeroline: false },
-        yaxis2: { title: "Avg Rating", overlaying: "y", side: "right", range: [3.0, 4.3], gridcolor: "rgba(0,0,0,0)", zeroline: false }
-      }, plotConfig);
+        yaxis: { title: "Ratings" },
+        yaxis2: { title: "Avg Rating", overlaying: "y", side: "right", range: [3.0, 4.3], gridcolor: "rgba(0,0,0,0)", zeroline: false, tickfont: { color: T.tickColor } }
+      }), plotConfig);
     }
 
     gSel.addEventListener("change", render);
